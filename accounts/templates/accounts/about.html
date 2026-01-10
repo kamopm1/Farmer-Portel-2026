@@ -1,0 +1,127 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About Us | FasalMandi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" type="image/x-icon" href="{% static 'accounts/images/favicon.jpg' %}">
+  <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'accounts/css/about.css' %}">
+</head>
+<body>
+
+
+<nav class="navbar navbar-expand-lg navbar-dark" id="navbar">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Farmer Price Portal</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="{%url 'home' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'product' %}">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'creator' %}">Developers</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'terms' %}">Terms & Conditions</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'list' %}">Price List</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="about-hero">
+  <div class="overlay" style="background-image: url('{% static 'accounts/images/image1.jpg' %}')";>
+    <h1>ABOUT US</h1>
+  </div>
+</section>
+
+<section class="about-content">
+  <div class="container">
+
+    <h2>
+      Welcome to FasalMandi – Empowering Agriculture, Connecting Farmers,
+      Suppliers, and Buyers
+    </h2>
+
+    <p>
+      At FasalMandi, we are at the forefront of transforming the agricultural
+      landscape in India. Our platform is more than just an online marketplace;
+      it is a revolutionary hub that connects farmers, small business owners,
+      and suppliers, creating a transparent ecosystem for buying and selling
+      agricultural commodities.
+    </p>
+
+    <p>
+      Our mission is to promote sustainable development, smart farming,
+      and profit-yielding agriculture by introducing precision farming
+      technologies and reducing the negative impact of chemical misuse.
+    </p>
+
+    <div class="features">
+      <p><strong>Crop Market Leader:</strong> Buy fresh produce directly from farmers.</p>
+      <p><strong>Direct Farmer-to-Retailer:</strong> Transparent and fair pricing.</p>
+      <p><strong>Online Mandi Experience:</strong> Compare prices and find local farmers.</p>
+      <p><strong>Cutting-Edge Technology:</strong> Drones, satellite data & blockchain.</p>
+      <p><strong>Wholesale Crop Supplies:</strong> Reliable supply chains.</p>
+      <p><strong>Indian Agricultural Marketplace:</strong> Built for Indian farmers.</p>
+    </div>
+
+    <h3>Our Vision</h3>
+    <p>
+      To create a sustainable and empowered agricultural ecosystem where farmers
+      have direct access to markets, businesses thrive, and buyers receive
+      fresh, high-quality produce.
+    </p>
+
+    <h3>Join Us in Transforming Agriculture</h3>
+    <p>
+      FasalMandi is not just a platform—it’s a movement. Whether you are a farmer,
+      buyer, or supplier, join us in shaping the future of agriculture.
+    </p>
+
+    <p class="tagline">
+      <strong>
+        FasalMandi – Connecting Farmers, Suppliers, and Buyers for a Prosperous Tomorrow.
+      </strong>
+    </p>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-box">
+      <h5>Spices</h5>
+      <p>Premium organic spices sourced directly from farmers.</p>
+    </div>
+
+    <div class="footer-box">
+      <h5>Contact</h5>
+      <p><i class="fa-solid fa-location-dot"></i> Dubai, UAE</p>
+      <p><i class="fa-solid fa-phone"></i> +91 7483721529</p>
+      <p><i class="fa-solid fa-envelope"></i> info@fasalmandi.in</p>
+    </div>
+
+    <div class="footer-box">
+      <h5>Quick Links</h5>
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'about' %}">About</a>
+      <a href="{% url 'product' %}">Products</a>
+      <a href="{% url 'contact' %}">Contact</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Healthy Life Forever | All Rights Reserved
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

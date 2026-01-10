@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Book Now</title>
+  <link rel="stylesheet" href="{% static 'accounts/css/auth.css' %}">
+</head>
+<body>
+
+<div class="auth-box">
+  <h2>Book Product</h2>
+
+  <p><strong>Product:</strong> {{ product.name }}</p>
+  <p><strong>Price:</strong> ₹{{ product.price }}</p>
+
+  <form method="POST">
+    {% csrf_token %}
+
+    <input type="number" name="quantity" min="1" placeholder="Quantity" required>
+    <textarea name="address" placeholder="Delivery Address" required></textarea>
+
+    <button type="submit">Confirm Booking</button>
+  </form>
+
+</div>
+
+</body>
+</html>

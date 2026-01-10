@@ -1,0 +1,247 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/x-icon" href="{% static 'accounts/images/favicon.jpg' %}">
+  <meta charset="UTF-8" />
+  <title>Market Price Portal</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f4f4f4;
+    }
+
+    nav {
+      background: #222;
+      color: #fff;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    nav input {
+      padding: 9px;
+      width: 230px;
+      border-radius: 4px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+    }
+
+    nav button {
+      padding: 9px 14px;
+      margin-left: 6px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+
+    nav button:hover {
+      background: #218838;
+    }
+
+    .home-btn {
+      background: linear-gradient(135deg, #007bff, #0056b3);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      border: none;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 8px rgba(0, 123, 255, 0.3);
+      margin-left: 6px;
+    }
+
+    .home-btn:hover {
+      background: linear-gradient(135deg, #0056b3, #00408a);
+      transform: translateY(-1px);
+      box-shadow: 0 5px 12px rgba(0, 123, 255, 0.45);
+    }
+
+    .home-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 6px rgba(0, 123, 255, 0.3);
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+
+    th {
+      background: #e9e9e9;
+    }
+
+    tbody tr:hover {
+      background: #f1f1f1;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 15px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      nav input {
+        width: 100%;
+        margin-bottom: 8px;
+      }
+
+      nav button,
+      .home-btn {
+        width: 100%;
+        margin-left: 0;
+        margin-bottom: 6px;
+      }
+
+      table {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <h2>Farmer Market Price</h2>
+    <div>
+      <input id="stateInput" type="text" placeholder="Search State (ex: Karnataka)">
+      <button onclick="searchState()">Search</button>
+      <button class="home-btn" onclick="goHome()">Refresh</button>
+      <a class="home-btn" href="{% url 'home' %}">Go Home</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h3 id="title">Showing Results for: Tamil Nadu</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>State</th>
+          <th>District</th>
+          <th>Market</th>
+          <th>Commodity</th>
+          <th>Variety</th>
+          <th>Min Price</th>
+          <th>Max Price</th>
+        </tr>
+      </thead>
+      <tbody id="dataBody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const BASE_API =
+      "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070" +
+      "?api-key=579b464db66ec23bdd000001cdc3b564546246a772a26393094f5645" +
+      "&offset=0&limit=1000&format=json";
+
+    async function loadData(stateName) {
+      document.getElementById("title").innerText =
+        "Showing Results for: " + stateName;
+
+      const tbody = document.getElementById("dataBody");
+      tbody.innerHTML =
+        `<tr><td colspan="7" class="loading">Loading...</td></tr>`;
+
+      const url =
+        BASE_API + `&filters[state]=${encodeURIComponent(stateName)}`;
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        displayTable(data.records || []);
+      } catch (err) {
+        alert("API Error: Unable to fetch data");
+      }
+    }
+
+    function displayTable(records) {
+      const tbody = document.getElementById("dataBody");
+      tbody.innerHTML = "";
+
+      if (records.length === 0) {
+        tbody.innerHTML =
+          `<tr><td colspan="7" class="loading">No Data Found</td></tr>`;
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+
+      records.forEach(r => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${r.state}</td>
+          <td>${r.district}</td>
+          <td>${r.market}</td>
+          <td>${r.commodity}</td>
+          <td>${r.variety}</td>
+          <td>${r.min_price}</td>
+          <td>${r.max_price}</td>
+        `;
+        fragment.appendChild(tr);
+      });
+
+      tbody.appendChild(fragment);
+    }
+
+    function searchState() {
+      const state = document.getElementById("stateInput").value.trim();
+      if (state === "") return alert("Enter a state name!");
+      loadData(state);
+    }
+
+    function goHome() {
+      document.getElementById("stateInput").value = "";
+      loadData("Tamil Nadu");
+    }
+
+    document.getElementById("stateInput")
+      .addEventListener("keypress", e => {
+        if (e.key === "Enter") searchState();
+      });
+
+    loadData("Tamil Nadu");
+  </script>
+
+</body>
+</html>

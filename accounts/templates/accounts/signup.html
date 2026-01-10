@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Signup | Farmer Price Portal</title>
+  <link rel="stylesheet" href="{% static 'accounts/css/auth.css' %}">
+</head>
+<body>
+
+<div class="auth-box">
+  <h2>Create Account</h2>
+
+  {% for message in messages %}
+    <p class="msg">{{ message }}</p>
+  {% endfor %}
+
+  <form method="POST" action="{% url 'signup' %}">
+    {% csrf_token %}
+
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="text" name="phone" placeholder="Phone Number" required>
+
+    <select name="role" required>
+      <option value="">Select Role</option>
+      <option value="Farmer">Farmer</option>
+      <option value="Buyer">Buyer</option>
+    </select>
+
+    <input type="password" name="password1" placeholder="Password" required>
+    <input type="password" name="password2" placeholder="Confirm Password" required>
+
+    <button type="submit">Sign Up</button>
+  </form>
+
+  <p>Already have an account?
+    <a href="{% url 'login' %}">Login</a>
+  </p>
+</div>
+
+</body>
+</html>

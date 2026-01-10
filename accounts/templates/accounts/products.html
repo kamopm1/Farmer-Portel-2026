@@ -1,0 +1,120 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Price Portal</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
+  <link rel="icon" type="image/x-icon" href="{% static 'accounts/images/favicon.jpg' %}">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark" id="navbar">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Farmer Price Portal</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="{%url 'home' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'product' %}">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'creator' %}">Developers</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'terms' %}">Terms & Conditions</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'list' %}">Price List</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section id="product">
+  <h1 class="text-center mb-4">OUR PRODUCTS</h1>
+  <div class="container-fluid">
+    <div class="row g-4">
+
+      {% for product in products %}
+      <div class="col-lg-3 col-md-4 col-sm-6">
+        <div class="card product-card">
+          <div class="img-box">
+            <img src="{{ product.image }}" alt="{{ product.name }}">
+            {% if product.discount %}
+              <span class="discount">{{ product.discount }}%</span>
+            {% endif %}
+          </div>
+
+          <div class="card-body text-center">
+            <h5>{{ product.name }}</h5>
+
+            <p>
+              ₹{{ product.price }}
+              {% if product.old_price %}
+                <span>₹{{ product.old_price }}</span>
+              {% endif %}
+            </p>
+
+            <a href="#" class="buy-btn">Buy Now</a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+        <p class="text-center">No products available</p>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-box">
+      <h5>Spices</h5>
+      <p>Premium organic spices sourced directly from farmers.</p>
+      <div class="social">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-box">
+      <h5>Contact</h5>
+      <p><i class="fa-solid fa-location-dot"></i> Dubai, UAE</p>
+      <p><i class="fa-solid fa-phone"></i> +91 7483721529</p>
+      <p><i class="fa-solid fa-envelope"></i> info@fasalmandi.in</p>
+    </div>
+
+    <div class="footer-box">
+      <h5>Quick Links</h5>
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'about' %}">About</a>
+      <a href="{% url 'product' %}">Products</a>
+      <a href="{% url 'contact' %}">Contact</a>
+    </div>
+
+    <div class="footer-box">
+      <h5>Newsletter</h5>
+      <form method="POST" action="{% url 'subscribe' %}">
+          {% csrf_token %}
+          <input type="email" name="email" placeholder="Enter your email" required>
+          <button type="submit">Subscribe</button>
+      </form>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Healthy Life Forever | All Rights Reserved
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

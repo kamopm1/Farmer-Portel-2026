@@ -1,0 +1,46 @@
+
+.terms-section {
+  background: #f8f9fa;
+  padding: 60px 15px;
+}
+
+.terms-box {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.terms-box h2 {
+  color: #29f700;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.terms-box .subtitle {
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.terms-box h5 {
+  margin-top: 25px;
+  font-weight: 600;
+  color: #222;
+}
+
+.terms-box p,
+.terms-box li {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #333;
+}
+
+.terms-box ul {
+  padding-left: 20px;
+}
+
+@media (max-width: 768px) {
+  .terms-box {
+    padding: 25px;
+  }
+}

@@ -1,0 +1,187 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+#navbar {
+  background: black;
+  padding: 10px 40px;
+}
+
+.navbar-brand {
+  font-size: 26px;
+  font-weight: 800;
+  color: #29f700 !important;
+}
+
+.nav-link {
+  color: white !important;
+}
+
+.nav-link:hover {
+  border-bottom: 2px solid #29f700;
+}
+
+.signin {
+  background: green !important;
+  color: white !important;
+  border-radius: 20px;
+  margin-left: 20px;
+}
+
+#home {
+  min-height: 100vh;
+  background: url('../images/agriculture-tillage-tractor-aerial-survey-photo.webp');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+#home h1 {
+  font-size: 80px;
+  color: white;
+}
+
+#home p {
+  color: white;
+  font-weight: bolder;
+  margin-bottom: 20px;
+}
+
+#home .input-group {
+  width: 40%;
+}
+
+#product {
+  background: aliceblue;
+  padding: 40px;
+}
+
+.product-card {
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,.2);
+  transition: .3s;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+}
+
+.img-box {
+  position: relative;
+}
+
+.img-box img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.discount {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: red;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+
+.card-body span {
+  text-decoration: line-through;
+  color: grey;
+}
+
+.buy-btn {
+  background: green;
+  color: white;
+  padding: 10px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+}
+
+.buy-btn:hover {
+  background: #7e3e1e;
+}
+
+#view {
+  text-align: right;
+  margin-top: 20px;
+}
+
+.footer {
+  background: #0d0d0d;
+  color: #ddd;
+  padding: 50px 0 0;
+}
+
+.footer-container {
+  width: 90%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.footer-box h5 {
+  color: #29f700;
+  margin-bottom: 15px;
+}
+
+.footer-box p,
+.footer-box a {
+  font-size: 14px;
+  color: #ddd;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.footer-box a:hover {
+  color: #29f700;
+  padding-left: 5px;
+}
+
+.footer-box input {
+  width: 100%;
+  padding: 8px;
+  border-radius: 5px;
+  border: none;
+}
+
+.footer-box button {
+  margin-top: 10px;
+  width: 100%;
+  padding: 8px;
+  border-radius: 5px;
+  background: green;
+  color: white;
+  border: none;
+}
+
+.social a {
+  margin-right: 12px;
+  font-size: 18px;
+}
+
+.footer-bottom {
+  margin-top: 40px;
+  padding: 15px;
+  text-align: center;
+  background: black;
+}
+
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}

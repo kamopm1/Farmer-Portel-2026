@@ -1,0 +1,58 @@
+body {
+  background: url("/static/accounts/images/image4.webp") center / cover no-repeat;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+
+.auth-box {
+  background: white;
+  padding: 40px;
+  width: 380px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.4);
+  text-align: center;
+}
+
+.auth-box h2 {
+  color: green;
+  margin-bottom: 20px;
+}
+
+.auth-box input,
+.auth-box select {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 25px;
+  border: 1px solid #ccc;
+}
+
+.auth-box button {
+  width: 100%;
+  padding: 10px;
+  background: green;
+  color: white;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+}
+
+.auth-box button:hover {
+  background: #29f700;
+  color: black;
+}
+
+.auth-box a {
+  color: green;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.msg {
+  color: red;
+  font-size: 14px;
+}
