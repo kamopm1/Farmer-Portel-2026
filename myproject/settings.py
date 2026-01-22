@@ -68,9 +68,9 @@ EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 
-EMAIL_HOST_USER = 'kameshmm1507@gmail.com'
-EMAIL_HOST_PASSWORD = 'vdoy ctuq akhk vpvm'
-DEFAULT_FROM_EMAIL = 'TN FARMER PORTAL 2025 <kameshmm1507@gmail.com>'
+EMAIL_HOST_USER = '@gmail.com'
+EMAIL_HOST_PASSWORD = ''
+DEFAULT_FROM_EMAIL = 'TN FARMER PORTAL 2025 <@gmail.com>'
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
