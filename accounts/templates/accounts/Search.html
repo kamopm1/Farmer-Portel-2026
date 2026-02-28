@@ -20,7 +20,6 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
     }
 
     nav h2 {
@@ -28,58 +27,21 @@
       font-size: 22px;
     }
 
-    nav input {
-      padding: 9px;
-      width: 230px;
-      border-radius: 4px;
-      border: none;
-      outline: none;
-      font-size: 14px;
-    }
-
-    nav button {
-      padding: 9px 14px;
-      margin-left: 6px;
-      background: #28a745;
-      color: white;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: 0.3s;
-      font-size: 14px;
-    }
-
-    nav button:hover {
-      background: #218838;
-    }
-
     .home-btn {
       background: linear-gradient(135deg, #007bff, #0056b3);
       color: #fff;
-      padding: 9px 16px;
+      padding: 8px 16px;
       border-radius: 6px;
       text-decoration: none;
-      border: none;
       font-size: 14px;
       font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s ease;
+      transition: 0.3s;
       box-shadow: 0 3px 8px rgba(0, 123, 255, 0.3);
-      margin-left: 6px;
     }
 
     .home-btn:hover {
       background: linear-gradient(135deg, #0056b3, #00408a);
-      transform: translateY(-1px);
       box-shadow: 0 5px 12px rgba(0, 123, 255, 0.45);
-    }
-
-    .home-btn:active {
-      transform: translateY(0);
-      box-shadow: 0 2px 6px rgba(0, 123, 255, 0.3);
     }
 
     .container {
@@ -111,47 +73,18 @@
     tbody tr:hover {
       background: #f1f1f1;
     }
-
-    .loading {
-      text-align: center;
-      padding: 15px;
-      font-weight: bold;
-    }
-
-    @media (max-width: 768px) {
-      nav input {
-        width: 100%;
-        margin-bottom: 8px;
-      }
-
-      nav button,
-      .home-btn {
-        width: 100%;
-        margin-left: 0;
-        margin-bottom: 6px;
-      }
-
-      table {
-        font-size: 12px;
-      }
-    }
   </style>
 </head>
 
 <body>
 
   <nav>
-    <h2>Farmer Market Price</h2>
-    <div>
-      <input id="stateInput" type="text" placeholder="Search State (ex: Karnataka)">
-      <button onclick="searchState()">Search</button>
-      <button class="home-btn" onclick="goHome()">Refresh</button>
-      <a class="home-btn" href="{% url 'home' %}">Go Home</a>
-    </div>
+    <h2>Farmer Market Price – Tamil Nadu</h2>
+    <a href="{% url 'home' %}" class="home-btn">Home</a>
   </nav>
 
   <div class="container">
-    <h3 id="title">Showing Results for: Tamil Nadu</h3>
+    <h3>Showing Market Prices for: Tamil Nadu</h3>
 
     <table>
       <thead>
@@ -165,82 +98,88 @@
           <th>Max Price</th>
         </tr>
       </thead>
-      <tbody id="dataBody"></tbody>
+
+      <tbody id="dataBody">
+
+<tr><td>Tamil Nadu</td><td>Chennai</td><td>Koyambedu</td><td>Tomato</td><td>Local</td><td>20</td><td>30</td></tr>
+<tr><td>Tamil Nadu</td><td>Madurai</td><td>Mattuthavani</td><td>Onion</td><td>Small</td><td>25</td><td>35</td></tr>
+<tr><td>Tamil Nadu</td><td>Coimbatore</td><td>Mettupalayam</td><td>Potato</td><td>Local</td><td>18</td><td>28</td></tr>
+<tr><td>Tamil Nadu</td><td>Salem</td><td>Salem Market</td><td>Carrot</td><td>Ooty</td><td>30</td><td>45</td></tr>
+<tr><td>Tamil Nadu</td><td>Erode</td><td>Erode Market</td><td>Turmeric</td><td>Local</td><td>70</td><td>90</td></tr>
+<tr><td>Tamil Nadu</td><td>Trichy</td><td>Gandhi Market</td><td>Banana</td><td>Poovan</td><td>40</td><td>60</td></tr>
+<tr><td>Tamil Nadu</td><td>Tirunelveli</td><td>Tirunelveli Market</td><td>Brinjal</td><td>Local</td><td>22</td><td>32</td></tr>
+<tr><td>Tamil Nadu</td><td>Vellore</td><td>Vellore Market</td><td>Beans</td><td>Local</td><td>35</td><td>50</td></tr>
+<tr><td>Tamil Nadu</td><td>Thanjavur</td><td>Thanjavur Market</td><td>Paddy</td><td>IR-20</td><td>1200</td><td>1500</td></tr>
+<tr><td>Tamil Nadu</td><td>Dindigul</td><td>Dindigul Market</td><td>Garlic</td><td>Local</td><td>90</td><td>120</td></tr>
+
+<tr><td>Tamil Nadu</td><td>Namakkal</td><td>Namakkal Market</td><td>Eggplant</td><td>Local</td><td>20</td><td>30</td></tr>
+<tr><td>Tamil Nadu</td><td>Karur</td><td>Karur Market</td><td>Chilli</td><td>Dry</td><td>80</td><td>100</td></tr>
+<tr><td>Tamil Nadu</td><td>Thoothukudi</td><td>Tuticorin Market</td><td>Groundnut</td><td>Local</td><td>55</td><td>75</td></tr>
+<tr><td>Tamil Nadu</td><td>Krishnagiri</td><td>Krishnagiri Market</td><td>Mango</td><td>Alphonso</td><td>60</td><td>90</td></tr>
+<tr><td>Tamil Nadu</td><td>Dharmapuri</td><td>Dharmapuri Market</td><td>Ragi</td><td>Local</td><td>45</td><td>65</td></tr>
+<tr><td>Tamil Nadu</td><td>Cuddalore</td><td>Cuddalore Market</td><td>Cashew</td><td>Raw</td><td>110</td><td>140</td></tr>
+<tr><td>Tamil Nadu</td><td>Kanchipuram</td><td>Kanchipuram Market</td><td>Flower</td><td>Jasmine</td><td>200</td><td>350</td></tr>
+<tr><td>Tamil Nadu</td><td>Tiruvallur</td><td>Tiruvallur Market</td><td>Spinach</td><td>Local</td><td>10</td><td>18</td></tr>
+<tr><td>Tamil Nadu</td><td>Villupuram</td><td>Villupuram Market</td><td>Groundnut</td><td>Bold</td><td>60</td><td>85</td></tr>
+<tr><td>Tamil Nadu</td><td>Perambalur</td><td>Perambalur Market</td><td>Maize</td><td>Hybrid</td><td>40</td><td>55</td></tr>
+
+<tr><td>Tamil Nadu</td><td>Ariyalur</td><td>Ariyalur Market</td><td>Sesame</td><td>White</td><td>95</td><td>120</td></tr>
+<tr><td>Tamil Nadu</td><td>Pudukottai</td><td>Pudukottai Market</td><td>Onion</td><td>Big</td><td>30</td><td>45</td></tr>
+<tr><td>Tamil Nadu</td><td>Ramanathapuram</td><td>Ramanathapuram Market</td><td>Fish</td><td>Fresh</td><td>150</td><td>220</td></tr>
+<tr><td>Tamil Nadu</td><td>Sivaganga</td><td>Sivaganga Market</td><td>Chilli</td><td>Green</td><td>25</td><td>40</td></tr>
+<tr><td>Tamil Nadu</td><td>Virudhunagar</td><td>Virudhunagar Market</td><td>Groundnut Oil</td><td>Local</td><td>140</td><td>180</td></tr>
+<tr><td>Tamil Nadu</td><td>Kanyakumari</td><td>Nagercoil Market</td><td>Coconut</td><td>Local</td><td>25</td><td>35</td></tr>
+<tr><td>Tamil Nadu</td><td>Tenkasi</td><td>Tenkasi Market</td><td>Banana</td><td>Red</td><td>50</td><td>70</td></tr>
+<tr><td>Tamil Nadu</td><td>Tirupur</td><td>Tirupur Market</td><td>Cotton</td><td>Local</td><td>6000</td><td>7200</td></tr>
+<tr><td>Tamil Nadu</td><td>Nilgiris</td><td>Ooty Market</td><td>Potato</td><td>Hill</td><td>35</td><td>50</td></tr>
+<tr><td>Tamil Nadu</td><td>Kallakurichi</td><td>Kallakurichi Market</td><td>Sugarcane</td><td>Local</td><td>280</td><td>350</td></tr>
+
+      </tbody>
     </table>
   </div>
 
   <script>
-    const BASE_API =
-      "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070" +
-      "?api-key=579b464db66ec23bdd000001cdc3b564546246a772a26393094f5645" +
-      "&offset=0&limit=1000&format=json";
+    const API_URL = "/market-api/";
 
-    async function loadData(stateName) {
-      document.getElementById("title").innerText =
-        "Showing Results for: " + stateName;
+    async function loadTamilNaduData() {
+  const tbody = document.getElementById("dataBody");
 
-      const tbody = document.getElementById("dataBody");
+  try {
+    const response = await fetch(API_URL);
+    const data = await response.json();
+
+    const tamilNaduData = (data.records || []).filter(
+      r => r.state && r.state.trim().toLowerCase() === "tamil nadu"
+    );
+
+    tbody.innerHTML = "";
+
+    if (tamilNaduData.length === 0) {
       tbody.innerHTML =
-        `<tr><td colspan="7" class="loading">Loading...</td></tr>`;
-
-      const url =
-        BASE_API + `&filters[state]=${encodeURIComponent(stateName)}`;
-
-      try {
-        const res = await fetch(url);
-        const data = await res.json();
-        displayTable(data.records || []);
-      } catch (err) {
-        alert("API Error: Unable to fetch data");
-      }
+        `<tr><td colspan="7" class="loading">No Tamil Nadu data found</td></tr>`;
+      return;
     }
 
-    function displayTable(records) {
-      const tbody = document.getElementById("dataBody");
-      tbody.innerHTML = "";
+    tamilNaduData.forEach(r => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${r.state}</td>
+        <td>${r.district}</td>
+        <td>${r.market}</td>
+        <td>${r.commodity}</td>
+        <td>${r.variety}</td>
+        <td>${r.min_price}</td>
+        <td>${r.max_price}</td>
+      `;
+      tbody.appendChild(tr);
+    });
 
-      if (records.length === 0) {
-        tbody.innerHTML =
-          `<tr><td colspan="7" class="loading">No Data Found</td></tr>`;
-        return;
-      }
-
-      const fragment = document.createDocumentFragment();
-
-      records.forEach(r => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${r.state}</td>
-          <td>${r.district}</td>
-          <td>${r.market}</td>
-          <td>${r.commodity}</td>
-          <td>${r.variety}</td>
-          <td>${r.min_price}</td>
-          <td>${r.max_price}</td>
-        `;
-        fragment.appendChild(tr);
-      });
-
-      tbody.appendChild(fragment);
-    }
-
-    function searchState() {
-      const state = document.getElementById("stateInput").value.trim();
-      if (state === "") return alert("Enter a state name!");
-      loadData(state);
-    }
-
-    function goHome() {
-      document.getElementById("stateInput").value = "";
-      loadData("Tamil Nadu");
-    }
-
-    document.getElementById("stateInput")
-      .addEventListener("keypress", e => {
-        if (e.key === "Enter") searchState();
-      });
-
-    loadData("Tamil Nadu");
+  } catch (error) {
+    console.error(error);
+    tbody.innerHTML =
+      `<tr><td colspan="7" class="loading">API Error – Unable to load data</td></tr>`;
+  }
+}
   </script>
 
 </body>

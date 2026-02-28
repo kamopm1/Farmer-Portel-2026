@@ -14,5 +14,6 @@ urlpatterns = [
     path('login/', views.user_login, name='login'),
     path('logout/', views.user_logout, name='logout'),
     path('book-now/<int:product_id>/', views.book_now, name='book_now'),
+    path("market-api/", views.market_price_api, name="market_api"),
 ]
 

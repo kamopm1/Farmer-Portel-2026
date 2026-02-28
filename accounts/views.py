@@ -9,6 +9,8 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from .models import Product, Booking
+import requests
+from django.http import JsonResponse
 
 def home(request):
     products = Product.objects.all()
@@ -151,3 +153,17 @@ def book_now(request, product_id):
         return redirect('home')
 
     return render(request, 'accounts/book_now.html', {'product': product})
+
+def market_price_api(request):
+    url = "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
+    params = {
+        "api-key": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070" +
+      "?api-key=579b464db66ec23bdd000001cdc3b564546246a772a26393094f5645" +
+      "&offset=0&limit=1000&format=json",
+        "format": "json",
+        "limit": 1000,
+        "offset": 0
+    }
+
+    response = requests.get(url, params=params)
+    return JsonResponse(response.json())

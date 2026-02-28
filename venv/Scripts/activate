@@ -35,7 +35,7 @@ deactivate () {
 # unset irrelevant variables
 deactivate nondestructive
 
-VIRTUAL_ENV="C:\Users\KAMESH MANOHARAN\Downloads\ready_django_project\venv"
+VIRTUAL_ENV="E:\Ongoing\Django Farmer Portal\venv"
 export VIRTUAL_ENV
 
 _OLD_VIRTUAL_PATH="$PATH"
